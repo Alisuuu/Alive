@@ -8,7 +8,7 @@
       name="description"
       content="Participe do acesso antecipado ao Alive. Entre no grupo de testadores e depois instale o app pela Google Play."
     >
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="ic_launcher.webp" type="image/webp">
     <title>Alive — Acesso antecipado</title>
     <style>
       :root {
@@ -76,17 +76,13 @@
       }
 
       .brand-mark {
-        display: grid;
+        display: block;
         width: 35px;
         height: 35px;
-        place-items: center;
         border: 1px solid rgba(131, 170, 255, 0.46);
         border-radius: 12px;
-        background: linear-gradient(145deg, #6ea0ff, #3970ec);
+        object-fit: cover;
         box-shadow: 0 0 28px rgba(91, 141, 255, 0.26);
-        color: white;
-        font-size: 1.15rem;
-        font-weight: 900;
       }
 
       .top-link {
@@ -617,7 +613,7 @@
   <body>
     <header class="topbar wrap">
       <a class="brand" href="#" aria-label="Alive, início">
-        <span class="brand-mark" aria-hidden="true">A</span>
+        <img class="brand-mark" src="ic_launcher.webp" alt="">
         <span>alive</span>
       </a>
       <a class="top-link" href="#como-participar">Como participar <span aria-hidden="true">↗</span></a>

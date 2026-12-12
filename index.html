@@ -414,15 +414,28 @@
         gap: 15px;
       }
 
-      .feature-gallery {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+      .feature-carousel {
         margin-bottom: 58px;
+      }
+
+      .feature-gallery {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 2px 2px 8px;
+        scroll-padding-inline: 2px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+      }
+
+      .feature-gallery::-webkit-scrollbar {
+        display: none;
       }
 
       .feature-shot {
         position: relative;
+        flex: 0 0 min(760px, 86%);
         display: block;
         padding: 0;
         overflow: hidden;
@@ -430,6 +443,8 @@
         border-radius: 21px;
         background: #0c0c0c;
         cursor: zoom-in;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
         text-align: left;
         box-shadow: 0 15px 50px rgba(0, 0, 0, 0.24);
         transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
@@ -541,6 +556,50 @@
       .feature-shot:hover .feature-arrow {
         transform: translate(2px, -2px);
         background: rgba(255, 255, 255, 0.08);
+      }
+
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 13px;
+      }
+
+      .carousel-position {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.77rem;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.08em;
+      }
+
+      .carousel-buttons {
+        display: flex;
+        gap: 9px;
+      }
+
+      .carousel-control {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1.15rem;
+        transition: background 160ms ease, border-color 160ms ease, opacity 160ms ease;
+      }
+
+      .carousel-control:hover:not(:disabled) {
+        border-color: rgba(255, 255, 255, 0.35);
+        background: var(--surface-raised);
+      }
+
+      .carousel-control:disabled {
+        cursor: default;
+        opacity: 0.35;
       }
 
       .gallery-heading {
@@ -768,10 +827,6 @@
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
-        .feature-gallery {
-          gap: 12px;
-        }
-
         .feature-info {
           padding: 14px;
         }
@@ -839,18 +894,30 @@
           gap: 10px;
         }
 
-        .feature-gallery {
-          grid-template-columns: 1fr;
-          gap: 13px;
+        .feature-carousel {
           margin-bottom: 42px;
         }
 
+        .feature-gallery {
+          gap: 12px;
+        }
+
         .feature-shot {
+          flex-basis: 88%;
           border-radius: 17px;
         }
 
         .feature-info {
           padding: 13px 14px 15px;
+        }
+
+        .carousel-controls {
+          margin-top: 10px;
+        }
+
+        .carousel-control {
+          width: 38px;
+          height: 38px;
         }
 
         .gallery-heading {
@@ -901,6 +968,10 @@
 
         .button-ripple {
           animation-duration: 1ms;
+        }
+
+        .feature-gallery {
+          scroll-behavior: auto;
         }
       }
     </style>
@@ -995,47 +1066,56 @@
             <p>Crie cenas, personalize seu canal e descubra novas formas de aparecer ao vivo.</p>
           </div>
 
-          <div class="feature-gallery">
-            <button class="feature-shot" type="button" data-image="866821-galaxy-s26.png" aria-label="Ampliar captura: loja de temas do Alive">
-              <span class="feature-visual">
-                <img src="866821-galaxy-s26.png" alt="Loja de temas do Alive com opções para a comunidade" loading="lazy">
-                <span class="feature-tag">Temas da comunidade</span>
-              </span>
-              <span class="feature-info">
-                <span><strong>Um visual com a sua cara</strong><small>Explore temas feitos para a comunidade Alive.</small></span>
-                <span class="feature-arrow" aria-hidden="true">↗</span>
-              </span>
-            </button>
-            <button class="feature-shot" type="button" data-image="866858-galaxy-s26.png" aria-label="Ampliar captura: estúdio Live Avatar">
-              <span class="feature-visual">
-                <img src="866858-galaxy-s26.png" alt="Estúdio Live Avatar com prévia de avatar que reage à voz" loading="lazy">
-                <span class="feature-tag">Live Avatar</span>
-              </span>
-              <span class="feature-info">
-                <span><strong>Entre em cena com um avatar</strong><small>Configure a reação do avatar à sua voz.</small></span>
-                <span class="feature-arrow" aria-hidden="true">↗</span>
-              </span>
-            </button>
-            <button class="feature-shot" type="button" data-image="866866-galaxy-s26.png" aria-label="Ampliar captura: temas da comunidade">
-              <span class="feature-visual">
-                <img src="866866-galaxy-s26.png" alt="Página de temas compartilhados pela comunidade" loading="lazy">
-                <span class="feature-tag">Feito pela comunidade</span>
-              </span>
-              <span class="feature-info">
-                <span><strong>Inspire-se e compartilhe</strong><small>Encontre novas ideias para sua próxima live.</small></span>
-                <span class="feature-arrow" aria-hidden="true">↗</span>
-              </span>
-            </button>
-            <button class="feature-shot" type="button" data-image="866867-galaxy-s26.png" aria-label="Ampliar captura: avatares personalizáveis">
-              <span class="feature-visual">
-                <img src="866867-galaxy-s26.png" alt="Prévia de avatares personalizáveis no Alive" loading="lazy">
-                <span class="feature-tag">Seu personagem</span>
-              </span>
-              <span class="feature-info">
-                <span><strong>Uma presença só sua</strong><small>Personalize seu avatar para entrar ao vivo.</small></span>
-                <span class="feature-arrow" aria-hidden="true">↗</span>
-              </span>
-            </button>
+          <div class="feature-carousel">
+            <div class="feature-gallery" id="feature-gallery" role="region" aria-roledescription="carrossel" aria-label="Novidades do Alive" tabindex="0">
+              <button class="feature-shot" type="button" data-image="866821-galaxy-s26.png" aria-label="Ampliar captura: loja de temas do Alive">
+                <span class="feature-visual">
+                  <img src="866821-galaxy-s26.png" alt="Loja de temas do Alive com opções para a comunidade" loading="lazy">
+                  <span class="feature-tag">Temas da comunidade</span>
+                </span>
+                <span class="feature-info">
+                  <span><strong>Um visual com a sua cara</strong><small>Explore temas feitos para a comunidade Alive.</small></span>
+                  <span class="feature-arrow" aria-hidden="true">↗</span>
+                </span>
+              </button>
+              <button class="feature-shot" type="button" data-image="866858-galaxy-s26.png" aria-label="Ampliar captura: estúdio Live Avatar">
+                <span class="feature-visual">
+                  <img src="866858-galaxy-s26.png" alt="Estúdio Live Avatar com prévia de avatar que reage à voz" loading="lazy">
+                  <span class="feature-tag">Live Avatar</span>
+                </span>
+                <span class="feature-info">
+                  <span><strong>Entre em cena com um avatar</strong><small>Configure a reação do avatar à sua voz.</small></span>
+                  <span class="feature-arrow" aria-hidden="true">↗</span>
+                </span>
+              </button>
+              <button class="feature-shot" type="button" data-image="866866-galaxy-s26.png" aria-label="Ampliar captura: temas da comunidade">
+                <span class="feature-visual">
+                  <img src="866866-galaxy-s26.png" alt="Página de temas compartilhados pela comunidade" loading="lazy">
+                  <span class="feature-tag">Feito pela comunidade</span>
+                </span>
+                <span class="feature-info">
+                  <span><strong>Inspire-se e compartilhe</strong><small>Encontre novas ideias para sua próxima live.</small></span>
+                  <span class="feature-arrow" aria-hidden="true">↗</span>
+                </span>
+              </button>
+              <button class="feature-shot" type="button" data-image="866867-galaxy-s26.png" aria-label="Ampliar captura: avatares personalizáveis">
+                <span class="feature-visual">
+                  <img src="866867-galaxy-s26.png" alt="Prévia de avatares personalizáveis no Alive" loading="lazy">
+                  <span class="feature-tag">Seu personagem</span>
+                </span>
+                <span class="feature-info">
+                  <span><strong>Uma presença só sua</strong><small>Personalize seu avatar para entrar ao vivo.</small></span>
+                  <span class="feature-arrow" aria-hidden="true">↗</span>
+                </span>
+              </button>
+            </div>
+            <div class="carousel-controls">
+              <p class="carousel-position" id="feature-position" aria-live="polite">01 / 04</p>
+              <div class="carousel-buttons">
+                <button class="carousel-control" id="feature-previous" type="button" aria-label="Print anterior" aria-controls="feature-gallery" disabled>←</button>
+                <button class="carousel-control" id="feature-next" type="button" aria-label="Próximo print" aria-controls="feature-gallery">→</button>
+              </div>
+            </div>
           </div>
 
           <div class="gallery-heading">
@@ -1156,6 +1236,55 @@
           lightbox.querySelector("button").focus();
         });
       });
+
+      const featureGallery = document.querySelector("#feature-gallery");
+      const featureShots = [...featureGallery.querySelectorAll(".feature-shot")];
+      const featurePosition = document.querySelector("#feature-position");
+      const featurePrevious = document.querySelector("#feature-previous");
+      const featureNext = document.querySelector("#feature-next");
+
+      const getActiveFeatureIndex = () => {
+        const galleryLeft = featureGallery.getBoundingClientRect().left;
+        return featureShots.reduce((activeIndex, shot, index) => {
+          const currentDistance = Math.abs(featureShots[activeIndex].getBoundingClientRect().left - galleryLeft);
+          const nextDistance = Math.abs(shot.getBoundingClientRect().left - galleryLeft);
+          return nextDistance < currentDistance ? index : activeIndex;
+        }, 0);
+      };
+
+      const updateFeatureCarousel = () => {
+        const activeIndex = getActiveFeatureIndex();
+        featurePosition.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(featureShots.length).padStart(2, "0")}`;
+        featurePrevious.disabled = featureGallery.scrollLeft <= 1;
+        featureNext.disabled = featureGallery.scrollLeft + featureGallery.clientWidth >= featureGallery.scrollWidth - 1;
+      };
+
+      const moveFeatureCarousel = (direction) => {
+        const activeIndex = getActiveFeatureIndex();
+        const nextIndex = Math.max(0, Math.min(featureShots.length - 1, activeIndex + direction));
+        const galleryLeft = featureGallery.getBoundingClientRect().left;
+        const shotLeft = featureShots[nextIndex].getBoundingClientRect().left;
+        featureGallery.scrollTo({
+          left: featureGallery.scrollLeft + shotLeft - galleryLeft,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+      };
+
+      featurePrevious.addEventListener("click", () => moveFeatureCarousel(-1));
+      featureNext.addEventListener("click", () => moveFeatureCarousel(1));
+      featureGallery.addEventListener("scroll", updateFeatureCarousel, { passive: true });
+      featureGallery.addEventListener("keydown", (event) => {
+        if (event.target !== featureGallery) return;
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          moveFeatureCarousel(-1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          moveFeatureCarousel(1);
+        }
+      });
+      window.addEventListener("resize", updateFeatureCarousel);
+      updateFeatureCarousel();
 
       document.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;

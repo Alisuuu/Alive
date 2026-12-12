@@ -67,10 +67,18 @@
         width: var(--ripple-size);
         height: var(--ripple-size);
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.28);
+        background: currentColor;
         pointer-events: none;
         transform: translate(-50%, -50%) scale(0);
-        animation: ripple-expand 650ms ease-out forwards;
+        animation: ripple-expand 800ms ease-out forwards;
+      }
+
+      .button-ripple::after {
+        position: absolute;
+        inset: 0;
+        border: 2px solid currentColor;
+        border-radius: inherit;
+        content: "";
       }
 
       @keyframes ripple-expand {
@@ -967,7 +975,7 @@
         }
 
         .button-ripple {
-          animation-duration: 1ms;
+          animation-duration: 240ms;
         }
 
         .feature-gallery {

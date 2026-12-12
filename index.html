@@ -53,6 +53,38 @@
         font: inherit;
       }
 
+      button,
+      .button,
+      .community-link {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .button-ripple {
+        position: absolute;
+        z-index: 1;
+        width: var(--ripple-size);
+        height: var(--ripple-size);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.28);
+        pointer-events: none;
+        transform: translate(-50%, -50%) scale(0);
+        animation: ripple-expand 650ms ease-out forwards;
+      }
+
+      @keyframes ripple-expand {
+        0% {
+          opacity: 0.55;
+          transform: translate(-50%, -50%) scale(0);
+        }
+
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
       .wrap {
         width: min(1120px, calc(100% - 48px));
         margin-inline: auto;
@@ -901,6 +933,10 @@
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
         }
+
+        .button-ripple {
+          animation-duration: 1ms;
+        }
       }
     </style>
   </head>
@@ -1170,6 +1206,25 @@
           lightbox.hidden = false;
           lightbox.querySelector("button").focus();
         });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const target = event.target.closest("button:not(:disabled), .button:not(:disabled), .community-link");
+        if (!target) return;
+
+        const bounds = target.getBoundingClientRect();
+        const x = event.detail === 0 ? bounds.width / 2 : event.clientX - bounds.left;
+        const y = event.detail === 0 ? bounds.height / 2 : event.clientY - bounds.top;
+        const size = Math.hypot(Math.max(x, bounds.width - x), Math.max(y, bounds.height - y)) * 2;
+        const ripple = document.createElement("span");
+        ripple.className = "button-ripple";
+        ripple.setAttribute("aria-hidden", "true");
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        ripple.style.setProperty("--ripple-size", `${size}px`);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+        target.append(ripple);
       });
 
       lightbox.querySelector("button").addEventListener("click", closeLightbox);

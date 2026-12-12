@@ -1112,6 +1112,7 @@
             <div class="carousel-controls">
               <p class="carousel-position" id="feature-position" aria-live="polite">01 / 04</p>
               <div class="carousel-buttons">
+                <button class="carousel-control" id="feature-toggle" type="button" aria-label="Avanço automático" aria-pressed="true" title="Pausar avanço automático">Ⅱ</button>
                 <button class="carousel-control" id="feature-previous" type="button" aria-label="Print anterior" aria-controls="feature-gallery" disabled>←</button>
                 <button class="carousel-control" id="feature-next" type="button" aria-label="Próximo print" aria-controls="feature-gallery">→</button>
               </div>
@@ -1240,8 +1241,17 @@
       const featureGallery = document.querySelector("#feature-gallery");
       const featureShots = [...featureGallery.querySelectorAll(".feature-shot")];
       const featurePosition = document.querySelector("#feature-position");
+      const featureToggle = document.querySelector("#feature-toggle");
       const featurePrevious = document.querySelector("#feature-previous");
       const featureNext = document.querySelector("#feature-next");
+      const featureCarousel = document.querySelector(".feature-carousel");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let autoplayPaused = reducedMotion.matches;
+      let carouselHovered = false;
+      let carouselFocused = false;
+      let carouselPointerDown = false;
+      let carouselInView = !("IntersectionObserver" in window);
+      let autoplayTimer;
 
       const getActiveFeatureIndex = () => {
         const galleryLeft = featureGallery.getBoundingClientRect().left;
@@ -1259,32 +1269,109 @@
         featureNext.disabled = featureGallery.scrollLeft + featureGallery.clientWidth >= featureGallery.scrollWidth - 1;
       };
 
-      const moveFeatureCarousel = (direction) => {
+      const updateAutoplayControl = () => {
+        featureToggle.textContent = autoplayPaused ? "▶" : "Ⅱ";
+        featureToggle.setAttribute("aria-pressed", String(!autoplayPaused));
+        featureToggle.title = reducedMotion.matches
+          ? "Avanço automático desativado pela preferência de movimento reduzido"
+          : autoplayPaused
+            ? "Retomar avanço automático"
+            : "Pausar avanço automático";
+        featureToggle.disabled = reducedMotion.matches;
+      };
+
+      const moveFeatureCarousel = (direction, wrap = false) => {
         const activeIndex = getActiveFeatureIndex();
-        const nextIndex = Math.max(0, Math.min(featureShots.length - 1, activeIndex + direction));
+        const nextIndex = wrap
+          ? (activeIndex + direction + featureShots.length) % featureShots.length
+          : Math.max(0, Math.min(featureShots.length - 1, activeIndex + direction));
         const galleryLeft = featureGallery.getBoundingClientRect().left;
         const shotLeft = featureShots[nextIndex].getBoundingClientRect().left;
         featureGallery.scrollTo({
           left: featureGallery.scrollLeft + shotLeft - galleryLeft,
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          behavior: reducedMotion.matches ? "auto" : "smooth",
         });
       };
 
-      featurePrevious.addEventListener("click", () => moveFeatureCarousel(-1));
-      featureNext.addEventListener("click", () => moveFeatureCarousel(1));
+      const scheduleAutoplay = () => {
+        window.clearTimeout(autoplayTimer);
+        if (autoplayPaused || reducedMotion.matches || document.hidden || !carouselInView || carouselHovered || carouselFocused || carouselPointerDown) return;
+        autoplayTimer = window.setTimeout(() => {
+          moveFeatureCarousel(1, true);
+          scheduleAutoplay();
+        }, 6000);
+      };
+
+      featurePrevious.addEventListener("click", () => {
+        moveFeatureCarousel(-1);
+        scheduleAutoplay();
+      });
+      featureNext.addEventListener("click", () => {
+        moveFeatureCarousel(1);
+        scheduleAutoplay();
+      });
+      featureToggle.addEventListener("click", () => {
+        autoplayPaused = !autoplayPaused;
+        updateAutoplayControl();
+        scheduleAutoplay();
+      });
       featureGallery.addEventListener("scroll", updateFeatureCarousel, { passive: true });
       featureGallery.addEventListener("keydown", (event) => {
         if (event.target !== featureGallery) return;
         if (event.key === "ArrowLeft") {
           event.preventDefault();
           moveFeatureCarousel(-1);
+          scheduleAutoplay();
         } else if (event.key === "ArrowRight") {
           event.preventDefault();
           moveFeatureCarousel(1);
+          scheduleAutoplay();
         }
       });
+      featureGallery.addEventListener("mouseenter", () => {
+        carouselHovered = true;
+        scheduleAutoplay();
+      });
+      featureGallery.addEventListener("mouseleave", () => {
+        carouselHovered = false;
+        scheduleAutoplay();
+      });
+      featureCarousel.addEventListener("focusin", (event) => {
+        carouselFocused = event.target !== featureToggle;
+        scheduleAutoplay();
+      });
+      featureCarousel.addEventListener("focusout", (event) => {
+        if (featureCarousel.contains(event.relatedTarget)) return;
+        carouselFocused = false;
+        scheduleAutoplay();
+      });
+      featureCarousel.addEventListener("pointerdown", () => {
+        carouselPointerDown = true;
+        scheduleAutoplay();
+      });
+      const endPointerInteraction = () => {
+        carouselPointerDown = false;
+        scheduleAutoplay();
+      };
+      window.addEventListener("pointerup", endPointerInteraction);
+      window.addEventListener("pointercancel", endPointerInteraction);
+      document.addEventListener("visibilitychange", scheduleAutoplay);
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) autoplayPaused = true;
+        updateAutoplayControl();
+        scheduleAutoplay();
+      });
       window.addEventListener("resize", updateFeatureCarousel);
+      updateAutoplayControl();
       updateFeatureCarousel();
+
+      if ("IntersectionObserver" in window) {
+        const carouselObserver = new IntersectionObserver(([entry]) => {
+          carouselInView = entry.isIntersecting;
+          scheduleAutoplay();
+        }, { threshold: 0.15 });
+        carouselObserver.observe(featureCarousel);
+      }
 
       document.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;

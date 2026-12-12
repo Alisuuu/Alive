@@ -149,6 +149,24 @@
         font-weight: 650;
       }
 
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .language-toggle {
+        min-height: 36px;
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
       .top-link:hover,
       .text-link:hover {
         color: var(--accent-strong);
@@ -198,7 +216,7 @@
         line-height: 0.98;
       }
 
-      h1 span {
+      h1 .hero-accent {
         color: var(--accent-strong);
       }
 
@@ -1013,25 +1031,28 @@
         <img class="brand-mark" src="ic_launcher.webp" alt="">
         <span>Alive</span>
       </a>
-      <a class="top-link" href="#como-participar">Como participar <span aria-hidden="true">↗</span></a>
+      <div class="top-actions">
+        <a class="top-link" href="#como-participar" data-i18n="top-link">Como participar <span aria-hidden="true">↗</span></a>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Mudar idioma">PT</button>
+      </div>
     </header>
 
     <main>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div>
-          <p class="eyebrow">Programa de acesso antecipado</p>
-          <h1 id="hero-title">Seu próximo nível começa <span>agora.</span></h1>
-          <p class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">Programa de acesso antecipado</p>
+          <h1 id="hero-title"><span data-i18n="hero-prefix">Seu próximo nível começa </span><span class="hero-accent" data-i18n="hero-accent">agora.</span></h1>
+          <p class="hero-copy" data-i18n="hero-copy">
             Teste o Alive antes de todo mundo. Entre na comunidade de testadores e instale o app pela Google Play.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#como-participar">
+            <a class="button button-primary" href="#como-participar" data-i18n="hero-primary">
               Quero testar o Alive <span aria-hidden="true">↓</span>
             </a>
-            <a class="button button-secondary" href="#novidades">Conhecer o app</a>
+            <a class="button button-secondary" href="#novidades" data-i18n="hero-secondary">Conhecer o app</a>
           </div>
           <p class="hero-note">
-            <span aria-hidden="true">✦</span> Disponível para Android
+            <span aria-hidden="true">✦</span> <span data-i18n="hero-note">Disponível para Android</span>
           </p>
         </div>
         <div class="hero-visual" aria-label="Prévia do aplicativo Alive">
@@ -1049,16 +1070,16 @@
       <section class="section" id="como-participar" aria-labelledby="steps-title">
         <div class="wrap">
           <div class="section-heading">
-            <p class="eyebrow">Só dois passos</p>
-            <h2 id="steps-title">Entre no grupo. Depois, instale.</h2>
-            <p>Para liberar o teste na Google Play, primeiro é preciso participar do grupo de testadores.</p>
+            <p class="eyebrow" data-i18n="steps-eyebrow">Só dois passos</p>
+            <h2 id="steps-title" data-i18n="steps-title">Entre no grupo. Depois, instale.</h2>
+            <p data-i18n="steps-description">Para liberar o teste na Google Play, primeiro é preciso participar do grupo de testadores.</p>
           </div>
 
           <div class="steps">
             <article class="step" id="step-group">
               <span class="step-number">01</span>
-              <h3>Entre no grupo de testadores</h3>
-              <p>Abra o grupo do Google e toque em <strong>Participar do grupo</strong> com sua conta Google.</p>
+              <h3 data-i18n="step-one-title">Entre no grupo de testadores</h3>
+              <p data-i18n="step-one-description">Abra o grupo do Google e toque em Participar do grupo com sua conta Google.</p>
               <a
                 class="button button-secondary"
                 href="https://groups.google.com/g/crosss-tec?hl=pt-BR"
@@ -1066,15 +1087,15 @@
                 rel="noopener noreferrer"
                 id="join-group"
               >
-                Entrar no grupo <span aria-hidden="true">↗</span>
+                <span data-i18n="join-group">Entrar no grupo</span> <span aria-hidden="true">↗</span>
               </a>
             </article>
 
             <article class="step" id="step-test">
               <span class="step-number">02</span>
-              <h3>Ative o teste e baixe o Alive</h3>
-              <p>Depois de entrar no grupo, abra a página de teste e aceite participar. A lista pode levar até 1 minuto para atualizar; confira se a Play Store está usando a mesma conta Google do grupo.</p>
-              <button class="button button-primary" id="continue-test" type="button" disabled>
+              <h3 data-i18n="step-two-title">Ative o teste e baixe o Alive</h3>
+              <p data-i18n="step-two-description">Depois de entrar no grupo, abra a página de teste e aceite participar. A lista pode levar até 1 minuto para atualizar; confira se a Play Store está usando a mesma conta Google do grupo.</p>
+              <button class="button button-primary" id="continue-test" type="button" disabled data-i18n="continue-test">
                 Já entrei no grupo — continuar
               </button>
               <p class="step-footnote" id="test-hint">
@@ -1082,7 +1103,7 @@
                   <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
                   <path d="M10 9v4m0-7h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
-                O botão será liberado depois que você confirmar que entrou no grupo.
+                <span data-i18n="test-hint">O botão será liberado depois que você confirmar que entrou no grupo.</span>
               </p>
             </article>
           </div>
@@ -1226,8 +1247,106 @@
     </div>
 
     <script>
-      const GROUP_URL = "https://groups.google.com/g/crosss-tec?hl=pt-BR";
-      const TEST_URL = "https://play.google.com/apps/testing/com.alisu.alive?hl=pt-BR&gl=BR";
+      const translations = {
+        pt: {
+          "top-link": "Como participar ",
+          eyebrow: "Programa de acesso antecipado",
+          "hero-prefix": "Seu próximo nível começa ",
+          "hero-accent": "agora.",
+          "hero-copy": "Teste o Alive antes de todo mundo. Entre na comunidade de testadores e instale o app pela Google Play.",
+          "hero-primary": "Quero testar o Alive ",
+          "hero-secondary": "Conhecer o app",
+          "hero-note": "Disponível para Android",
+          "steps-eyebrow": "Só dois passos",
+          "steps-title": "Entre no grupo. Depois, instale.",
+          "steps-description": "Para liberar o teste na Google Play, primeiro é preciso participar do grupo de testadores.",
+          "step-one-title": "Entre no grupo de testadores",
+          "step-one-description": "Abra o grupo do Google e toque em Participar do grupo com sua conta Google.",
+          "join-group": "Entrar no grupo",
+          "step-two-title": "Ative o teste e baixe o Alive",
+          "step-two-description": "Depois de entrar no grupo, abra a página de teste e aceite participar. A lista pode levar até 1 minuto para atualizar; confira se a Play Store está usando a mesma conta Google do grupo.",
+          "continue-test": "Já entrei no grupo — continuar",
+          "test-hint": "O botão será liberado depois que você confirmar que entrou no grupo.",
+          "visited-button": "Continuar para o teste",
+          "visited-hint": "Você confirmou que entrou no grupo. Agora siga para o teste."
+        },
+        en: {
+          "top-link": "How to participate ",
+          eyebrow: "Early access program",
+          "hero-prefix": "Your next level starts ",
+          "hero-accent": "now.",
+          "hero-copy": "Test Alive before everyone else. Join the tester community and install the app through Google Play.",
+          "hero-primary": "I want to test Alive ",
+          "hero-secondary": "Explore the app",
+          "hero-note": "Available for Android",
+          "steps-eyebrow": "Just two steps",
+          "steps-title": "Join the group. Then install.",
+          "steps-description": "To enable testing on Google Play, you first need to join the tester group.",
+          "step-one-title": "Join the tester group",
+          "step-one-description": "Open the Google group and tap Join group with your Google account.",
+          "join-group": "Join the group",
+          "step-two-title": "Enable the test and download Alive",
+          "step-two-description": "After joining the group, open the test page and accept the invitation. The list may take up to 1 minute to update; make sure the Play Store is using the same Google account as the group.",
+          "continue-test": "I joined the group — continue",
+          "test-hint": "The button will be enabled after you confirm that you joined the group.",
+          "visited-button": "Continue to the test",
+          "visited-hint": "You confirmed that you joined the group. Now continue to the test."
+        }
+      };
+
+      const savedLanguage = window.localStorage.getItem("alive-language");
+      const browserLanguage = (navigator.languages || [navigator.language || ""])
+        .find((language) => language)
+        ?.toLowerCase() || "en";
+      let currentLanguage = savedLanguage === "pt" || savedLanguage === "en"
+        ? savedLanguage
+        : browserLanguage.startsWith("pt")
+          ? "pt"
+          : "en";
+
+      const setTextWithPreservedChildren = (element, text) => {
+        const textNode = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+        if (textNode) {
+          textNode.textContent = text;
+        } else {
+          element.textContent = text;
+        }
+      };
+
+      const applyLanguage = (language) => {
+        currentLanguage = language;
+        document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+        document.title = language === "pt" ? "Alive — Acesso antecipado" : "Alive — Early access";
+        document.querySelector('meta[name="description"]').content = language === "pt"
+          ? "Participe do acesso antecipado ao Alive. Entre no grupo de testadores e depois instale o app pela Google Play."
+          : "Join the Alive early access program. Join the tester group and install the app through Google Play.";
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          setTextWithPreservedChildren(element, translations[language][element.dataset.i18n]);
+        });
+
+        const languageToggle = document.querySelector("#language-toggle");
+        languageToggle.textContent = language === "pt" ? "EN" : "PT";
+        languageToggle.setAttribute("aria-label", language === "pt" ? "Switch to English" : "Mudar para português");
+        languageToggle.title = language === "pt" ? "View in English" : "Ver em português";
+
+        document.querySelector("#join-group").href = language === "pt"
+          ? "https://groups.google.com/g/crosss-tec?hl=pt-BR"
+          : "https://groups.google.com/g/crosss-tec?hl=en";
+        window.localStorage.setItem("alive-language", language);
+      };
+
+      document.querySelector("#language-toggle").addEventListener("click", () => {
+        applyLanguage(currentLanguage === "pt" ? "en" : "pt");
+        if (window.localStorage.getItem("alive-group-visited") === "true") markGroupVisited();
+      });
+
+      const GROUP_URL = currentLanguage === "pt"
+        ? "https://groups.google.com/g/crosss-tec?hl=pt-BR"
+        : "https://groups.google.com/g/crosss-tec?hl=en";
+      const TEST_URL = currentLanguage === "pt"
+        ? "https://play.google.com/apps/testing/com.alisu.alive?hl=pt-BR&gl=BR"
+        : "https://play.google.com/apps/testing/com.alisu.alive?hl=en";
 
       const continueButton = document.querySelector("#continue-test");
       const groupStep = document.querySelector("#step-group");
@@ -1237,18 +1356,22 @@
       const markGroupVisited = () => {
         window.localStorage.setItem("alive-group-visited", "true");
         continueButton.disabled = false;
-        continueButton.textContent = "Continuar para o teste";
+        continueButton.textContent = translations[currentLanguage]["visited-button"];
         groupStep.classList.add("is-complete");
-        testHint.innerHTML = '<span aria-hidden="true">✓</span> Você confirmou que entrou no grupo. Agora siga para o teste.';
+        testHint.innerHTML = `<span aria-hidden="true">✓</span> ${translations[currentLanguage]["visited-hint"]}`;
       };
 
+      applyLanguage(currentLanguage);
       if (groupVisited) markGroupVisited();
 
       document.querySelector("#join-group").addEventListener("click", markGroupVisited);
 
       continueButton.addEventListener("click", () => {
         if (!window.localStorage.getItem("alive-group-visited")) return;
-        window.open(TEST_URL, "_blank", "noopener,noreferrer");
+        const testUrl = currentLanguage === "pt"
+          ? "https://play.google.com/apps/testing/com.alisu.alive?hl=pt-BR&gl=BR"
+          : "https://play.google.com/apps/testing/com.alisu.alive?hl=en";
+        window.open(testUrl, "_blank", "noopener,noreferrer");
       });
 
       document.querySelector("#year").textContent = new Date().getFullYear();

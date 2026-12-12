@@ -64,32 +64,42 @@
       .button-ripple {
         position: absolute;
         z-index: 1;
+        inset: 0;
+        overflow: hidden;
+        border-radius: inherit;
+        opacity: 0.55;
+        pointer-events: none;
+        animation: ripple-fade 800ms ease-out forwards;
+      }
+
+      .button-ripple::before {
+        position: absolute;
+        top: var(--ripple-y);
+        left: var(--ripple-x);
         width: var(--ripple-size);
         height: var(--ripple-size);
         border-radius: 50%;
         background: currentColor;
+        box-shadow: 0 0 0 2px currentColor;
+        content: "";
         pointer-events: none;
         transform: translate(-50%, -50%) scale(0);
         animation: ripple-expand 800ms ease-out forwards;
       }
 
-      .button-ripple::after {
-        position: absolute;
-        inset: 0;
-        border: 2px solid currentColor;
-        border-radius: inherit;
-        content: "";
-      }
-
       @keyframes ripple-expand {
-        0% {
-          opacity: 0.55;
+        from {
           transform: translate(-50%, -50%) scale(0);
         }
 
-        100% {
-          opacity: 0;
+        to {
           transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      @keyframes ripple-fade {
+        to {
+          opacity: 0;
         }
       }
 
@@ -978,6 +988,10 @@
           animation-duration: 240ms;
         }
 
+        .button-ripple::before {
+          animation-duration: 240ms;
+        }
+
         .feature-gallery {
           scroll-behavior: auto;
         }
@@ -1393,8 +1407,8 @@
         const ripple = document.createElement("span");
         ripple.className = "button-ripple";
         ripple.setAttribute("aria-hidden", "true");
-        ripple.style.left = `${x}px`;
-        ripple.style.top = `${y}px`;
+        ripple.style.setProperty("--ripple-x", `${x}px`);
+        ripple.style.setProperty("--ripple-y", `${y}px`);
         ripple.style.setProperty("--ripple-size", `${size}px`);
         ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
         target.append(ripple);

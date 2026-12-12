@@ -383,6 +383,156 @@
         gap: 15px;
       }
 
+      .feature-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 58px;
+      }
+
+      .feature-shot {
+        position: relative;
+        display: block;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 21px;
+        background: #0c0f15;
+        cursor: zoom-in;
+        text-align: left;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.24);
+        transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .feature-shot:hover {
+        transform: translateY(-4px);
+        border-color: rgba(131, 170, 255, 0.48);
+        box-shadow: 0 22px 58px rgba(21, 43, 91, 0.28);
+      }
+
+      .feature-visual {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 2.075 / 1;
+        background:
+          radial-gradient(ellipse at 50% 100%, rgba(91, 141, 255, 0.17), transparent 70%),
+          #080a0f;
+      }
+
+      .feature-visual::after {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(115deg, rgba(91, 141, 255, 0.1), transparent 48%),
+          linear-gradient(0deg, rgba(7, 9, 14, 0.34), transparent 55%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .feature-visual img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .feature-shot:hover .feature-visual img {
+        transform: scale(1.035);
+      }
+
+      .feature-tag {
+        position: absolute;
+        z-index: 1;
+        top: 13px;
+        left: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 999px;
+        background: rgba(8, 10, 15, 0.76);
+        color: #e8edfa;
+        font-size: 0.66rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        backdrop-filter: blur(12px);
+      }
+
+      .feature-tag::before {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px rgba(182, 243, 107, 0.7);
+        content: "";
+      }
+
+      .feature-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 17px 19px 19px;
+      }
+
+      .feature-info strong,
+      .feature-info small {
+        display: block;
+      }
+
+      .feature-info strong {
+        margin-bottom: 3px;
+        font-size: 1rem;
+        letter-spacing: -0.02em;
+      }
+
+      .feature-info small {
+        color: var(--muted);
+        font-size: 0.79rem;
+      }
+
+      .feature-arrow {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--blue-bright);
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .feature-shot:hover .feature-arrow {
+        transform: translate(2px, -2px);
+        background: rgba(91, 141, 255, 0.12);
+      }
+
+      .gallery-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 22px;
+      }
+
+      .gallery-heading h3 {
+        margin: 0;
+        font-size: clamp(1.35rem, 3vw, 1.8rem);
+        letter-spacing: -0.045em;
+      }
+
+      .gallery-heading p {
+        max-width: 420px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.87rem;
+      }
+
       .shot {
         position: relative;
         display: block;
@@ -398,7 +548,8 @@
       .shot img {
         display: block;
         width: 100%;
-        height: auto;
+        aspect-ratio: 9 / 16;
+        object-fit: cover;
         transition: transform 250ms ease;
       }
 
@@ -410,7 +561,7 @@
         position: absolute;
         inset: auto 0 0;
         padding: 36px 13px 13px;
-        background: linear-gradient(transparent, rgba(4, 6, 10, 0.9));
+        background: linear-gradient(transparent, rgba(4, 6, 10, 0.96));
         color: white;
         font-size: 0.8rem;
         font-weight: 700;
@@ -516,6 +667,18 @@
         .gallery {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
+
+        .feature-gallery {
+          gap: 12px;
+        }
+
+        .feature-info {
+          padding: 14px;
+        }
+
+        .feature-info small {
+          font-size: 0.74rem;
+        }
       }
 
       @media (max-width: 620px) {
@@ -574,6 +737,30 @@
         .gallery {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 10px;
+        }
+
+        .feature-gallery {
+          grid-template-columns: 1fr;
+          gap: 13px;
+          margin-bottom: 42px;
+        }
+
+        .feature-shot {
+          border-radius: 17px;
+        }
+
+        .feature-info {
+          padding: 13px 14px 15px;
+        }
+
+        .gallery-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 5px;
+        }
+
+        .gallery-heading p {
+          font-size: 0.81rem;
         }
 
         .shot {
@@ -640,7 +827,7 @@
         <div class="hero-visual" aria-label="Prévia do aplicativo Alive">
           <div class="visual-glow" aria-hidden="true"></div>
           <div class="phone">
-            <img src="06.png" alt="Tela do Alive com sala de voz e lista de jogos" fetchpriority="high">
+            <img src="07.png" alt="Tela do Alive com sua biblioteca de jogos" fetchpriority="high">
           </div>
           <div class="float-card">
             <span class="float-icon" aria-hidden="true">✓</span>
@@ -702,11 +889,58 @@
       <section class="section" id="novidades" aria-labelledby="gallery-title">
         <div class="wrap">
           <div class="section-heading">
-            <p class="eyebrow">Por dentro do Alive</p>
-            <h2 id="gallery-title">Feito para jogar junto.</h2>
-            <p>Uma prévia das ferramentas e experiências que você pode explorar no app.</p>
+            <p class="eyebrow">Seu conteúdo, do seu jeito</p>
+            <h2 id="gallery-title">Um estúdio inteiro no seu celular.</h2>
+            <p>Crie cenas, personalize seu canal e descubra novas formas de aparecer ao vivo.</p>
           </div>
 
+          <div class="feature-gallery">
+            <button class="feature-shot" type="button" data-image="866821-galaxy-s26.png" aria-label="Ampliar captura: loja de temas do Alive">
+              <span class="feature-visual">
+                <img src="866821-galaxy-s26.png" alt="Loja de temas do Alive com opções para a comunidade" loading="lazy">
+                <span class="feature-tag">Temas da comunidade</span>
+              </span>
+              <span class="feature-info">
+                <span><strong>Um visual com a sua cara</strong><small>Explore temas feitos para a comunidade Alive.</small></span>
+                <span class="feature-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+            <button class="feature-shot" type="button" data-image="866858-galaxy-s26.png" aria-label="Ampliar captura: estúdio Live Avatar">
+              <span class="feature-visual">
+                <img src="866858-galaxy-s26.png" alt="Estúdio Live Avatar com prévia de avatar que reage à voz" loading="lazy">
+                <span class="feature-tag">Live Avatar</span>
+              </span>
+              <span class="feature-info">
+                <span><strong>Entre em cena com um avatar</strong><small>Configure a reação do avatar à sua voz.</small></span>
+                <span class="feature-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+            <button class="feature-shot" type="button" data-image="866866-galaxy-s26.png" aria-label="Ampliar captura: temas da comunidade">
+              <span class="feature-visual">
+                <img src="866866-galaxy-s26.png" alt="Página de temas compartilhados pela comunidade" loading="lazy">
+                <span class="feature-tag">Feito pela comunidade</span>
+              </span>
+              <span class="feature-info">
+                <span><strong>Inspire-se e compartilhe</strong><small>Encontre novas ideias para sua próxima live.</small></span>
+                <span class="feature-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+            <button class="feature-shot" type="button" data-image="866867-galaxy-s26.png" aria-label="Ampliar captura: avatares personalizáveis">
+              <span class="feature-visual">
+                <img src="866867-galaxy-s26.png" alt="Prévia de avatares personalizáveis no Alive" loading="lazy">
+                <span class="feature-tag">Seu personagem</span>
+              </span>
+              <span class="feature-info">
+                <span><strong>Uma presença só sua</strong><small>Personalize seu avatar para entrar ao vivo.</small></span>
+                <span class="feature-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="gallery-heading">
+            <h3>Mais ferramentas para suas lives</h3>
+            <p>Controles de transmissão, cenas, áudio e personalização sempre à mão.</p>
+          </div>
           <div class="gallery">
             <button class="shot" type="button" data-image="01.png" aria-label="Ampliar captura: transmissões ao vivo">
               <img src="01.png" alt="Configurações de transmissão e multistream do Alive" loading="lazy">
@@ -727,14 +961,6 @@
             <button class="shot" type="button" data-image="05.png" aria-label="Ampliar captura: bot e controles">
               <img src="05.png" alt="Configurações do bot e comandos de chat" loading="lazy">
               <span class="shot-caption">Bot e comandos</span>
-            </button>
-            <button class="shot" type="button" data-image="06.png" aria-label="Ampliar captura: sala de voz">
-              <img src="06.png" alt="Sala de voz em grupo com código de convite" loading="lazy">
-              <span class="shot-caption">Salas de voz</span>
-            </button>
-            <button class="shot" type="button" data-image="07.png" aria-label="Ampliar captura: biblioteca de jogos">
-              <img src="07.png" alt="Biblioteca de jogos instalados no Alive" loading="lazy">
-              <span class="shot-caption">Seus jogos em um só lugar</span>
             </button>
             <button class="shot" type="button" data-image="08.png" aria-label="Ampliar captura: temas e cenas">
               <img src="08.png" alt="Temas e cenas de espera personalizáveis" loading="lazy">
@@ -801,7 +1027,7 @@
         lightboxImage.removeAttribute("src");
       };
 
-      document.querySelectorAll(".shot").forEach((shot) => {
+      document.querySelectorAll(".shot, .feature-shot").forEach((shot) => {
         shot.addEventListener("click", () => {
           lightboxImage.src = shot.dataset.image;
           lightboxImage.alt = shot.querySelector("img").alt;

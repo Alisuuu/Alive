@@ -552,12 +552,6 @@
         transition: transform 250ms ease;
       }
 
-      .phone img,
-      .feature-visual img,
-      .shot img {
-        filter: grayscale(1);
-      }
-
       .shot:hover img {
         transform: scale(1.035);
       }
@@ -595,6 +589,93 @@
         max-width: 540px;
         margin: 0;
         color: var(--muted);
+      }
+
+      .community {
+        padding-block: 0 68px;
+      }
+
+      .community-heading {
+        margin-bottom: 20px;
+      }
+
+      .community-heading .eyebrow {
+        margin-bottom: 10px;
+      }
+
+      .community-heading h2 {
+        margin-bottom: 8px;
+        font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      }
+
+      .community-heading p:last-child {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .community-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .community-link {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-height: 88px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.025);
+        transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+      }
+
+      .community-link:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .community-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--accent-strong);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .community-copy {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .community-copy strong,
+      .community-copy small {
+        display: block;
+      }
+
+      .community-copy strong {
+        margin-bottom: 3px;
+        color: var(--text);
+        font-size: 0.94rem;
+      }
+
+      .community-copy small {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .community-arrow {
+        color: #aaa;
+        font-size: 1.1rem;
       }
 
       footer {
@@ -785,6 +866,20 @@
 
         .last-call .button {
           width: 100%;
+        }
+
+        .community {
+          padding-bottom: 50px;
+        }
+
+        .community-links {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .community-link {
+          min-height: 78px;
+          padding: 13px;
         }
 
         .footer-inner {
@@ -982,6 +1077,32 @@
           <p>Entre no grupo de testadores e, em seguida, volte aqui para continuar para a Google Play.</p>
         </div>
         <a class="button button-primary" href="#como-participar">Começar agora <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="community wrap" aria-labelledby="community-title">
+        <div class="community-heading">
+          <p class="eyebrow">Faça parte da comunidade</p>
+          <h2 id="community-title">Suporte e novidades</h2>
+          <p>Entre nos canais oficiais para acompanhar o projeto e falar com a comunidade.</p>
+        </div>
+        <div class="community-links">
+          <a class="community-link" href="https://t.me/Projectcrosssoficial" target="_blank" rel="noopener noreferrer">
+            <span class="community-mark" aria-hidden="true">TG</span>
+            <span class="community-copy">
+              <strong>Telegram</strong>
+              <small>Novidades e suporte do projeto</small>
+            </span>
+            <span class="community-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="community-link" href="https://discord.gg/vGSc5v4y3p" target="_blank" rel="noopener noreferrer">
+            <span class="community-mark" aria-hidden="true">DS</span>
+            <span class="community-copy">
+              <strong>Discord</strong>
+              <small>Comunidade, ajuda e novidades</small>
+            </span>
+            <span class="community-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
     </main>
 

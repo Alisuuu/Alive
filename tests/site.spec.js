@@ -65,8 +65,21 @@ test("each app screenshot has a specific localized alt description used by the l
   await galleryImage.click();
   await expect(page.locator("#lightbox-caption")).toBeVisible();
   await expect(page.locator("#lightbox-caption")).toHaveText(alt);
-  await expect(page.locator(".lightbox-caption-label")).toHaveText("About this screen");
+  await expect(page.locator(".lightbox-caption-label")).toHaveCount(0);
   await expect(page.locator("#lightbox")).toHaveAttribute("aria-describedby", "lightbox-caption");
+
+  const captionsOverlapImages = await page.locator(".shot").evaluateAll(cards => cards.some(card => {
+    const image = card.querySelector("img").getBoundingClientRect();
+    const caption = card.querySelector(".shot-caption").getBoundingClientRect();
+    return caption.top < image.bottom - 1;
+  }));
+  expect(captionsOverlapImages).toBe(false);
+  const featureTagsOverlapImages = await page.locator(".feature-shot").evaluateAll(cards => cards.some(card => {
+    const image = card.querySelector(".feature-visual").getBoundingClientRect();
+    const tag = card.querySelector(".feature-tag").getBoundingClientRect();
+    return tag.top < image.bottom - 1;
+  }));
+  expect(featureTagsOverlapImages).toBe(false);
 });
 
 test("lightbox traps focus and restores it when closed", async ({ page }) => {

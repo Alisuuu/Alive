@@ -28,6 +28,7 @@ test("mobile layout fits the viewport, keeps the tester action full width, and l
   await expect(visitorCounter).toHaveAttribute("data-style", "911");
   await expect(page.locator("header .visitor-badge")).toHaveCount(0);
   await expect(page.locator("#visitor-count")).toHaveCount(0);
+  await expect(page.locator(".community-mark svg")).toHaveCount(2);
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,

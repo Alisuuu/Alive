@@ -23,8 +23,9 @@ test("mobile layout fits the viewport and keeps the tester action full width", a
   await page.addInitScript(() => localStorage.setItem("alive-language", "en"));
   await page.goto("/");
 
-  const visitorBadge = page.locator("header .visitor-badge");
+  const visitorBadge = page.locator("footer .visitor-badge");
   await expect(visitorBadge).toBeVisible();
+  await expect(page.locator("header .visitor-badge")).toHaveCount(0);
   await expect(visitorBadge.locator("img")).toHaveAttribute("src", /visitor-badge\.laobi\.icu\/badge\?page_id=/);
   await expect(page.locator("#visitor-count")).toHaveCount(0);
 
@@ -56,6 +57,7 @@ test("each app screenshot has a specific localized alt description used by the l
     expect(description.portuguese.length).toBeGreaterThan(55);
     expect(description.english.length).toBeGreaterThan(55);
     expect(description.current).toBe(description.english);
+    expect(`${description.portuguese} ${description.english}`).not.toMatch(/Attack on Titan|Beyblade|Jujutsu|Akame/i);
   }
 
   const galleryImage = page.locator(".shot img").first();
@@ -63,6 +65,7 @@ test("each app screenshot has a specific localized alt description used by the l
   await galleryImage.click();
   await expect(page.locator("#lightbox-caption")).toBeVisible();
   await expect(page.locator("#lightbox-caption")).toHaveText(alt);
+  await expect(page.locator(".lightbox-caption-label")).toHaveText("About this screen");
   await expect(page.locator("#lightbox")).toHaveAttribute("aria-describedby", "lightbox-caption");
 });
 

@@ -18,15 +18,15 @@ test("only the correct tester action is visible and confirmation persists", asyn
   await expect(continueButton).toBeVisible();
 });
 
-test("mobile layout fits the viewport and keeps the tester action full width", async ({ page }) => {
+test("mobile layout fits the viewport, keeps the tester action full width, and loads the footer counter", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 812 });
   await page.addInitScript(() => localStorage.setItem("alive-language", "en"));
   await page.goto("/");
 
-  const visitorBadge = page.locator("footer .visitor-badge");
-  await expect(visitorBadge).toBeVisible();
+  const visitorCounter = page.locator('footer script[src="https://www.stats4u.net/s4u.js"]');
+  await expect(visitorCounter).toHaveAttribute("data-id", "3284153485");
+  await expect(visitorCounter).toHaveAttribute("data-style", "911");
   await expect(page.locator("header .visitor-badge")).toHaveCount(0);
-  await expect(visitorBadge.locator("img")).toHaveAttribute("src", /visitor-badge\.laobi\.icu\/badge\?page_id=/);
   await expect(page.locator("#visitor-count")).toHaveCount(0);
 
   const dimensions = await page.evaluate(() => ({

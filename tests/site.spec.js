@@ -60,6 +60,29 @@ test("visitor counter reports when the service is unavailable", async ({ page })
   await expect(page.locator("#visitor-count")).toHaveText("Unavailable");
 });
 
+test("each app screenshot has a specific localized alt description used by the lightbox", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("alive-language", "en"));
+  await page.goto("/");
+
+  const screenshots = page.locator(".phone img, .feature-shot img, .shot img");
+  const descriptions = await screenshots.evaluateAll(images => images.map(image => ({
+    current: image.alt,
+    portuguese: image.dataset.altPt,
+    english: image.dataset.altEn
+  })));
+  expect(descriptions).toHaveLength(10);
+  for (const description of descriptions) {
+    expect(description.portuguese.length).toBeGreaterThan(55);
+    expect(description.english.length).toBeGreaterThan(55);
+    expect(description.current).toBe(description.english);
+  }
+
+  const galleryImage = page.locator(".shot img").first();
+  const alt = await galleryImage.getAttribute("alt");
+  await galleryImage.click();
+  await expect(page.locator("#lightbox img")).toHaveAttribute("alt", alt);
+});
+
 test("lightbox traps focus and restores it when closed", async ({ page }) => {
   await page.goto("/");
   const imageCard = page.locator(".shot").first();

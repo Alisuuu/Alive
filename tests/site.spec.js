@@ -1,4 +1,14 @@
 const { test, expect } = require("@playwright/test");
+const counterUrl = "https://api.counterapi.dev/v1/alisuuu-alive/page-visits/up";
+
+test.beforeEach(async ({ page }) => {
+  await page.route(counterUrl, route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    headers: { "access-control-allow-origin": "*" },
+    body: JSON.stringify({ count: 1234 })
+  }));
+});
 
 test("only the correct tester action is visible and confirmation persists", async ({ page }) => {
   await page.goto("/");
@@ -20,11 +30,14 @@ test("only the correct tester action is visible and confirmation persists", asyn
 
 test("mobile layout fits the viewport and keeps the tester action full width", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 812 });
+  await page.addInitScript(() => localStorage.setItem("alive-language", "en"));
   await page.goto("/");
 
   await expect(page.locator(".visitor-counter")).toBeVisible();
-  await expect(page.locator(".visitor-counter img")).toHaveCount(1);
-  await expect(page.locator("footer img")).toHaveCount(0);
+  await expect(page.locator("#visitor-count")).toHaveText("1,234");
+  await expect(page.locator(".visitor-counter img")).toHaveCount(0);
+  await page.locator("#language-toggle").click();
+  await expect(page.locator("#visitor-count")).toHaveText("1.234");
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
@@ -36,7 +49,15 @@ test("mobile layout fits the viewport and keeps the tester action full width", a
   expect(dimensions.action).toBeCloseTo(dimensions.cardContent, 0);
 
   await page.locator(".step-help summary").click();
-  await expect(page.locator(".step-help p")).toContainText("same Google account");
+  await expect(page.locator(".step-help p")).toContainText("mesma conta Google");
+});
+
+test("visitor counter reports when the service is unavailable", async ({ page }) => {
+  await page.unroute(counterUrl);
+  await page.route(counterUrl, route => route.abort());
+  await page.addInitScript(() => localStorage.setItem("alive-language", "en"));
+  await page.goto("/");
+  await expect(page.locator("#visitor-count")).toHaveText("Unavailable");
 });
 
 test("lightbox traps focus and restores it when closed", async ({ page }) => {

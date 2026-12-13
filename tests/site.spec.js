@@ -22,6 +22,10 @@ test("mobile layout fits the viewport and keeps the tester action full width", a
   await page.setViewportSize({ width: 320, height: 812 });
   await page.goto("/");
 
+  await expect(page.locator(".visitor-counter")).toBeVisible();
+  await expect(page.locator(".visitor-counter img")).toHaveCount(1);
+  await expect(page.locator("footer img")).toHaveCount(0);
+
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     page: document.documentElement.scrollWidth,

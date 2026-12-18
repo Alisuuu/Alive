@@ -83,6 +83,19 @@ test("each app screenshot has a specific localized alt description used by the l
   expect(featureTagsOverlapImages).toBe(false);
 });
 
+test("the 4K live is the first video and loads in the embedded player", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("alive-language", "pt"));
+  await page.goto("/");
+
+  const firstLive = page.locator("#lives .live-card").first();
+  await expect(firstLive.locator(".live-player")).toHaveAttribute("data-video", "ofDTLQ_wqY8");
+  await expect(firstLive.locator(".live-info")).toHaveAttribute("href", "https://www.youtube.com/live/ofDTLQ_wqY8");
+  await expect(firstLive.locator("strong")).toContainText("Live em 4K");
+
+  await firstLive.locator(".live-player").click();
+  await expect(firstLive.locator("iframe")).toHaveAttribute("src", /embed\/ofDTLQ_wqY8/);
+});
+
 test("lightbox traps focus and restores it when closed", async ({ page }) => {
   await page.goto("/");
   const imageCard = page.locator(".shot").first();

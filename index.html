@@ -872,47 +872,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <!-- Glassmorphism Print Inspector Lightbox -->
-  <div id="print-lightbox" hidden class="fixed inset-0 z-50 bg-black/75 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="print-lightbox-title">
-    <div id="print-lightbox-panel" class="live-glass-stage lightbox-panel-enter w-full max-w-[980px] max-h-[92vh] rounded-lg border border-white/20 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
-      <!-- Image stage -->
-      <div id="print-stage" class="md:col-span-7 relative min-h-[240px] max-h-[52vh] md:max-h-[84vh] flex items-center justify-center overflow-auto bg-black/35 p-4 sm:p-gutter-lg border-b md:border-b-0 md:border-r border-white/10">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_65%)]"></div>
-        <img id="print-lightbox-img" src alt class="relative z-10 max-h-[46vh] md:max-h-[74vh] max-w-full w-auto object-contain rounded-md border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.68)] transition-transform duration-200 cursor-zoom-in select-none">
+  <!-- Cinematic Fullscreen Glass Backdrop Lightbox -->
+  <div id="print-lightbox" hidden class="fixed inset-0 z-50 bg-dark-background overflow-hidden flex flex-col" role="dialog" aria-modal="true" aria-labelledby="print-lightbox-title">
+    <!-- Full-bleed blurred movie-style backdrop -->
+    <img id="print-lightbox-backdrop" src alt aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover scale-110 blur-3xl opacity-50 transition-opacity duration-500 select-none">
+    <!-- Cinematic gradient scrims for seamless blending & WCAG contrast -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-background via-dark-background/70 to-dark-background/55"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-r from-dark-background/90 via-dark-background/45 to-transparent"></div>
+
+    <div id="print-lightbox-panel" class="lightbox-panel-enter relative z-10 w-full h-full max-w-[1200px] mx-auto flex flex-col justify-between p-4 sm:p-gutter-xl gap-gutter-md">
+      <!-- Top bar -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span id="print-lightbox-counter" class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 font-mono text-label-sm text-dark-on-surface">1 / 10</span>
+        <div class="flex items-center gap-2">
+          <button id="print-zoom-btn" type="button" class="h-10 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-full border border-white/15 bg-white/10 backdrop-blur-md text-dark-on-surface font-mono text-label-sm hover:border-white/30 hover:bg-white/20 transition-colors" aria-label="Alternar zoom">
+            <span id="print-zoom-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">zoom_in</span>
+            <span id="print-zoom-label" class="hidden sm:inline">1x</span>
+          </button>
+          <button id="print-close-btn" type="button" class="h-10 w-10 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 backdrop-blur-md text-dark-on-surface hover:border-white/30 hover:bg-white/20 transition-colors" aria-label="Fechar prévia">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Info & controls panel -->
-      <div class="md:col-span-5 flex flex-col justify-between gap-gutter-md p-gutter-md sm:p-gutter-lg">
-        <div class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-2">
-            <span id="print-lightbox-counter" class="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-label-sm text-dark-on-surface">1 / 10</span>
-            <div class="flex items-center gap-2">
-              <button id="print-zoom-btn" type="button" class="h-9 inline-flex items-center justify-center gap-1.5 px-3 rounded-full border border-white/15 bg-white/10 text-dark-on-surface font-mono text-label-sm hover:border-white/30 hover:bg-white/20 transition-colors" aria-label="Alternar zoom">
-                <span id="print-zoom-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">zoom_in</span>
-                <span id="print-zoom-label" class="hidden sm:inline">1x</span>
-              </button>
-              <button id="print-close-btn" type="button" class="h-9 w-9 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 text-dark-on-surface hover:border-white/30 hover:bg-white/20 transition-colors" aria-label="Fechar prévia">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs pt-1">
-            <h3 id="print-lightbox-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Canvas Studio</h3>
-            <p id="print-lightbox-caption" class="font-body text-body-md text-dark-on-surface-variant leading-relaxed"></p>
-          </div>
+      <!-- Center cinematic showcase -->
+      <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-lg md:gap-gutter-xl">
+        <!-- Print preview -->
+        <div id="print-stage" class="md:col-span-7 md:order-2 h-full max-h-[52vh] md:max-h-[70vh] flex items-center justify-center overflow-auto">
+          <img id="print-lightbox-img" src alt class="max-h-[48vh] md:max-h-[68vh] max-w-full w-auto object-contain rounded-lg border border-white/20 shadow-[0_32px_90px_rgba(0,0,0,0.85)] transition-transform duration-200 cursor-zoom-in select-none">
         </div>
 
-        <div class="flex items-center justify-between gap-2 pt-gutter-sm border-t border-white/10">
-          <button id="print-prev-btn" type="button" class="h-10 flex-1 inline-flex items-center justify-center gap-1 px-4 rounded-full border border-white/15 bg-white/10 text-dark-on-surface font-label text-label-sm hover:border-white/30 hover:bg-white/20 transition-colors" aria-label="Print anterior">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
-            <span data-pt="Anterior" data-en="Previous">Anterior</span>
-          </button>
-          <button id="print-next-btn" type="button" class="h-10 flex-1 inline-flex items-center justify-center gap-1 px-4 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity" aria-label="Próximo print">
-            <span data-pt="Próximo" data-en="Next">Próximo</span>
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
-          </button>
+        <!-- Movie-style title & synopsis over blended backdrop -->
+        <div class="md:col-span-5 md:order-1 flex flex-col gap-gutter-sm sm:gap-gutter-md">
+          <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase tracking-wider" data-pt="Alive Studio" data-en="Alive Studio">Alive Studio</span>
+          <h3 id="print-lightbox-title" class="font-headline text-display-md-mobile sm:text-display-md text-dark-on-surface drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]" data-design-text-token="display-md">Canvas Studio</h3>
+          <p id="print-lightbox-caption" class="font-body text-body-md sm:text-body-lg text-dark-on-surface/90 max-w-prose leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]"></p>
         </div>
+      </div>
+
+      <!-- Bottom navigation -->
+      <div class="flex items-center justify-between gap-gutter-md pt-2">
+        <button id="print-prev-btn" type="button" class="h-11 inline-flex items-center justify-center gap-1.5 px-5 rounded-full border border-white/15 bg-white/10 backdrop-blur-md text-dark-on-surface font-label text-label-lg hover:border-white/30 hover:bg-white/20 transition-colors" aria-label="Print anterior">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+          <span data-pt="Anterior" data-en="Previous">Anterior</span>
+        </button>
+        <button id="print-next-btn" type="button" class="h-11 inline-flex items-center justify-center gap-1.5 px-6 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity shadow-lg" aria-label="Próximo print">
+          <span data-pt="Próximo" data-en="Next">Próximo</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+        </button>
       </div>
     </div>
   </div>
@@ -970,6 +977,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         { src: '08.png', titlePt: 'Temas e cenas', titleEn: 'Themes and scenes', capPt: 'Alterne layouts e overlays com um toque.', capEn: 'Switch layouts and overlays with a single tap.' }
       ];
       const printLightbox = document.getElementById('print-lightbox');
+      const printBackdrop = document.getElementById('print-lightbox-backdrop');
       const printImg = document.getElementById('print-lightbox-img');
       const printTitle = document.getElementById('print-lightbox-title');
       const printCaption = document.getElementById('print-lightbox-caption');
@@ -1001,6 +1009,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const item = printsData[activePrintIdx];
         const isPt = (document.documentElement.lang || 'pt-BR').startsWith('pt');
         printImg.src = item.src;
+        if (printBackdrop) printBackdrop.src = item.src;
         printImg.alt = isPt ? item.titlePt : item.titleEn;
         printTitle.textContent = isPt ? item.titlePt : item.titleEn;
         printCaption.textContent = isPt ? item.capPt : item.capEn;

@@ -342,9 +342,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[440px]" aria-label="Prévia do aplicativo Alive">
-          <button type="button" data-print-index="0" class="print-trigger group relative w-[220px] sm:w-[260px] p-gutter-sm rounded-lg border border-dark-outline-variant bg-dark-surface-container animate-phone-float cursor-pointer transition-all duration-state-change hover:border-dark-outline active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar prévia do Canvas Studio">
+          <div class="relative w-[220px] sm:w-[260px] p-gutter-sm rounded-lg border border-dark-outline-variant bg-dark-surface-container animate-phone-float">
             <img src="02.png" alt="Canvas Studio com fontes e camadas organizáveis e presets de layout para montar uma tela de transmissão personalizada." class="w-full rounded-md block">
-          </button>
+          </div>
 
           <div class="absolute right-2 sm:right-0 bottom-4 sm:bottom-12 flex items-center gap-gutter-sm sm:gap-gutter-md max-w-[210px] sm:max-w-[230px] p-gutter-sm sm:p-gutter-md rounded-md border border-dark-outline-variant bg-dark-surface-container-low/95 animate-badge-float">
             <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark-surface-container-highest text-dark-primary flex items-center justify-center shrink-0">
@@ -429,47 +429,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Feature Carousel (4 Highlights) -->
           <div class="flex flex-col gap-gutter-md">
             <div id="studio-carousel-track" class="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-gutter-lg pb-2 no-scrollbar -mx-gutter-md px-gutter-md sm:mx-0 sm:px-0 items-stretch">
-              <article class="studio-card live-glass-card w-[82vw] max-w-[340px] md:w-[calc(50%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-lg border border-white/15 overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-1">
-                <button type="button" data-print-index="1" class="print-trigger group relative aspect-video bg-dark-surface-container-lowest overflow-hidden block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Loja de temas do Alive">
+              <article class="studio-card live-glass-card group w-[82vw] max-w-[340px] md:w-[calc(50%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-lg border border-white/15 overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-1">
+                <div class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden">
                   <img src="866821-galaxy-s26.png" alt="Loja de temas do Alive" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
-                </button>
+                </div>
                 <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs">
-                  <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase" data-pt="Temas da comunidade" data-en="Community themes" data-design-text-token="label-sm">Temas da comunidade</span>
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase" data-pt="Loja da comunidade" data-en="Community store" data-design-text-token="label-sm">Loja da comunidade</span>
                   <h3 class="font-headline text-title-lg text-dark-on-surface" data-pt="Um visual com a sua cara" data-en="A look that fits your style" data-design-text-token="title-lg">Um visual com a sua cara</h3>
-                  <p class="font-body text-body-md text-dark-on-surface-variant" data-pt="Explore temas feitos para a comunidade Alive." data-en="Explore themes made for the Alive community." data-design-text-token="body-md">Explore temas feitos para a comunidade Alive.</p>
+                  <p class="font-body text-body-md text-dark-on-surface-variant" data-pt="Explore overlays, cenas e Live Avatars feitos pela comunidade — ou publique os seus na loja." data-en="Explore overlays, scenes, and Live Avatars made by the community — or publish your own." data-design-text-token="body-md">Explore overlays, cenas e Live Avatars feitos pela comunidade — ou publique os seus na loja.</p>
                 </div>
               </article>
 
-              <article class="studio-card live-glass-card w-[82vw] max-w-[340px] md:w-[calc(50%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-lg border border-white/15 overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-1">
-                <button type="button" data-print-index="2" class="print-trigger group relative aspect-video bg-dark-surface-container-lowest overflow-hidden block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Configuração do Live Avatar">
+              <article class="studio-card live-glass-card group w-[82vw] max-w-[340px] md:w-[calc(50%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-lg border border-white/15 overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-1">
+                <div class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden">
                   <img src="866858-galaxy-s26.png" alt="Configuração do Live Avatar" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
-                </button>
+                </div>
                 <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs">
                   <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase" data-pt="Live Avatar" data-en="Live Avatar" data-design-text-token="label-sm">Live Avatar</span>
                   <h3 class="font-headline text-title-lg text-dark-on-surface" data-pt="Entre em cena com um avatar" data-en="Go live with an avatar" data-design-text-token="title-lg">Entre em cena com um avatar</h3>
-                  <p class="font-body text-body-md text-dark-on-surface-variant" data-pt="Configure a reação do avatar à sua voz." data-en="Configure how your avatar reacts to your voice." data-design-text-token="body-md">Configure a reação do avatar à sua voz.</p>
+                  <p class="font-body text-body-md text-dark-on-surface-variant" data-pt="Avatar estilo PNGTuber que anima em tempo real conforme sua voz no microfone, sem precisar de câmera." data-en="PNGTuber-style avatar that animates in real time to your mic voice, no camera needed." data-design-text-token="body-md">Avatar estilo PNGTuber que anima em tempo real conforme sua voz no microfone, sem precisar de câmera.</p>
                 </div>
               </article>
 
-              <article class="studio-card live-glass-card w-[82vw] max-w-[340px] md:w-[calc(50%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-lg border border-white/15 overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-1">
-                <button type="button" data-print-index="3" class="print-trigger group relative aspect-video bg-dark-surface-container-lowest overflow-hidden block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Galeria de temas com filtros por categoria">
+              <article class="studio-card live-glass-card group w-[82vw] max-w-[340px] md:w-[calc(50%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-lg border border-white/15 overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-1">
+                <div class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden">
                   <img src="866866-galaxy-s26.png" alt="Galeria de temas com filtros por categoria" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
-                </button>
+                </div>
                 <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs">
                   <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase" data-pt="Explorar estilos" data-en="Explore styles" data-design-text-token="label-sm">Explorar estilos</span>
                   <h3 class="font-headline text-title-lg text-dark-on-surface" data-pt="Filtros por categoria" data-en="Category filters" data-design-text-token="title-lg">Filtros por categoria</h3>
-                  <p class="font-body text-body-md text-dark-on-surface-variant" data-pt="Encontre o visual ideal para cada transmissão." data-en="Find the ideal look for every stream." data-design-text-token="body-md">Encontre o visual ideal para cada transmissão.</p>
+                  <p class="font-body text-body-md text-dark-on-surface-variant" data-pt="Encontre rapidamente o layout ideal para jogos, IRL, música ou bate-papo antes de abrir a transmissão." data-en="Quickly find the ideal layout for gaming, IRL, music, or just chatting before going live." data-design-text-token="body-md">Encontre rapidamente o layout ideal para jogos, IRL, música ou bate-papo antes de abrir a transmissão.</p>
                 </div>
               </article>
 
-              <article class="studio-card live-glass-card w-[82vw] max-w-[340px] md:w-[calc(50%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-lg border border-white/15 overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-1">
-                <button type="button" data-print-index="4" class="print-trigger group relative aspect-video bg-dark-surface-container-lowest overflow-hidden block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Biblioteca de temas instalados e importação ZIP">
-                  <img src="866867-galaxy-s26.png" alt="Biblioteca de temas instalados e importação ZIP" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
-                </button>
+              <article class="studio-card live-glass-card group w-[82vw] max-w-[340px] md:w-[calc(50%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-lg border border-white/15 overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-1">
+                <div class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden">
+                  <img src="866867-galaxy-s26.png" alt="Biblioteca de temas instalados" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                </div>
                 <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs">
                   <span class="font-mono text-label-sm text-dark-on-surface-variant uppercase" data-pt="Sua biblioteca" data-en="Your library" data-design-text-token="label-sm">Sua biblioteca</span>
                   <h3 class="font-headline text-title-lg text-dark-on-surface" data-pt="Importe e publique cenas" data-en="Import and publish scenes" data-design-text-token="title-lg">Importe e publique cenas</h3>
-                  <p class="font-body text-body-md text-dark-on-surface-variant" data-pt="Aplique temas ou importe arquivos ZIP personalizados." data-en="Apply themes or import custom ZIP packages." data-design-text-token="body-md">Aplique temas ou importe arquivos ZIP personalizados.</p>
+                  <p class="font-body text-body-md text-dark-on-surface-variant" data-pt="Aplique cenas completas com um toque, ajuste camadas no Canvas Studio e compartilhe com outros criadores." data-en="Apply full scenes with one tap, tweak layers in Canvas Studio, and share with other creators." data-design-text-token="body-md">Aplique cenas completas com um toque, ajuste camadas no Canvas Studio e compartilhe com outros criadores.</p>
                 </div>
               </article>
             </div>
@@ -500,36 +500,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Controles de transmissão, cenas, áudio e personalização sempre à mão.</p>
             </div>
             <div id="tools-carousel-track" class="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-gutter-md pb-2 no-scrollbar -mx-gutter-md px-gutter-md sm:mx-0 sm:px-0 items-stretch">
-              <button type="button" data-print-index="5" class="tool-card live-glass-card print-trigger group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left cursor-pointer transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Transmissões ao vivo">
+              <article class="tool-card live-glass-card group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30">
                 <div class="relative w-full aspect-[9/16] overflow-hidden">
                   <img src="01.png" alt="Transmissões ao vivo" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 </div>
-                <span class="p-gutter-sm font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Transmissões ao vivo</span>
-              </button>
-              <button type="button" data-print-index="6" class="tool-card live-glass-card print-trigger group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left cursor-pointer transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Qualidade de vídeo">
+                <div class="p-gutter-sm sm:p-gutter-md flex flex-col gap-1">
+                  <span class="font-label text-label-lg text-dark-on-surface" data-pt="Transmissões ao vivo" data-en="Livestreaming" data-design-text-token="label-lg">Transmissões ao vivo</span>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant leading-relaxed" data-pt="Controle Twitch, YouTube, Kick e TikTok no celular com multistream e chat unificado." data-en="Manage Twitch, YouTube, Kick, and TikTok from your phone with multistream and unified chat.">Controle Twitch, YouTube, Kick e TikTok no celular com multistream e chat unificado.</p>
+                </div>
+              </article>
+              <article class="tool-card live-glass-card group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30">
                 <div class="relative w-full aspect-[9/16] overflow-hidden">
                   <img src="03.png" alt="Qualidade de vídeo" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 </div>
-                <span class="p-gutter-sm font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Qualidade de vídeo</span>
-              </button>
-              <button type="button" data-print-index="7" class="tool-card live-glass-card print-trigger group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left cursor-pointer transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Chroma key integrado">
+                <div class="p-gutter-sm sm:p-gutter-md flex flex-col gap-1">
+                  <span class="font-label text-label-lg text-dark-on-surface" data-pt="Qualidade de vídeo" data-en="Video quality" data-design-text-token="label-lg">Qualidade de vídeo</span>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant leading-relaxed" data-pt="Ajuste resolução até 4K, bitrate, FPS, microfone e faixa de áudio separada para VOD." data-en="Tune resolution up to 4K, bitrate, FPS, microphone, and a separate VOD audio track.">Ajuste resolução até 4K, bitrate, FPS, microfone e faixa de áudio separada para VOD.</p>
+                </div>
+              </article>
+              <article class="tool-card live-glass-card group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30">
                 <div class="relative w-full aspect-[9/16] overflow-hidden">
                   <img src="04.png" alt="Chroma key integrado" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 </div>
-                <span class="p-gutter-sm font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Chroma key integrado</span>
-              </button>
-              <button type="button" data-print-index="8" class="tool-card live-glass-card print-trigger group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left cursor-pointer transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Bot e comandos">
+                <div class="p-gutter-sm sm:p-gutter-md flex flex-col gap-1">
+                  <span class="font-label text-label-lg text-dark-on-surface" data-pt="Chroma key integrado" data-en="Built-in chroma key" data-design-text-token="label-lg">Chroma key integrado</span>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant leading-relaxed" data-pt="Remova o fundo verde de vídeos, alertas e widgets em tempo real direto no OpenGL." data-en="Remove green backgrounds from videos, alerts, and widgets in real time via OpenGL.">Remova o fundo verde de vídeos, alertas e widgets em tempo real direto no OpenGL.</p>
+                </div>
+              </article>
+              <article class="tool-card live-glass-card group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30">
                 <div class="relative w-full aspect-[9/16] overflow-hidden">
                   <img src="05.png" alt="Bot e comandos" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 </div>
-                <span class="p-gutter-sm font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Bot e comandos</span>
-              </button>
-              <button type="button" data-print-index="9" class="tool-card live-glass-card print-trigger group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left cursor-pointer transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" aria-label="Ampliar Temas e cenas">
+                <div class="p-gutter-sm sm:p-gutter-md flex flex-col gap-1">
+                  <span class="font-label text-label-lg text-dark-on-surface" data-pt="Bot e comandos" data-en="Bot and commands" data-design-text-token="label-lg">Bot e comandos</span>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant leading-relaxed" data-pt="Comandos com cooldown, !clip ao vivo e fila de música ou vídeos pedidos pelo chat." data-en="Cooldown commands, live !clip, and chat-requested music or video queues.">Comandos com cooldown, !clip ao vivo e fila de música ou vídeos pedidos pelo chat.</p>
+                </div>
+              </article>
+              <article class="tool-card live-glass-card group w-[62vw] max-w-[230px] md:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] md:max-w-none shrink-0 snap-center md:snap-start h-full rounded-md border border-white/15 overflow-hidden flex flex-col text-left transition-transform duration-state-change hover:-translate-y-1 hover:border-white/30">
                 <div class="relative w-full aspect-[9/16] overflow-hidden">
                   <img src="08.png" alt="Temas e cenas" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                 </div>
-                <span class="p-gutter-sm font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Temas e cenas</span>
-              </button>
+                <div class="p-gutter-sm sm:p-gutter-md flex flex-col gap-1">
+                  <span class="font-label text-label-lg text-dark-on-surface" data-pt="Temas e cenas" data-en="Themes and scenes" data-design-text-token="label-lg">Temas e cenas</span>
+                  <p class="font-body text-label-sm text-dark-on-surface-variant leading-relaxed" data-pt="Alterne layouts, widgets e cena de espera (Standby) com um toque sem derrubar a live." data-en="Switch layouts, widgets, and your Standby screen with one tap without dropping stream.">Alterne layouts, widgets e cena de espera (Standby) com um toque sem derrubar a live.</p>
+                </div>
+              </article>
             </div>
 
             <!-- Glass carousel controls (More tools) -->
@@ -872,71 +887,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <!-- TMDB-Style Fullscreen Backdrop Lightbox -->
-  <div id="print-lightbox" hidden class="fixed inset-0 z-50 bg-dark-background overflow-y-auto flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="print-lightbox-title">
-    <!-- Full-bleed atmospheric backdrop (crisper on the right, blended into dark on the left like TMDB) -->
-    <img id="print-lightbox-backdrop" src alt aria-hidden="true" class="pointer-events-none fixed inset-0 w-full h-full object-cover object-right scale-105 blur-[3px] opacity-55 transition-opacity duration-500 select-none">
-    <!-- TMDB-style horizontal & vertical gradient scrims -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 bg-[linear-gradient(to_right,#0B0F12_0%,rgba(11,15,18,0.94)_28%,rgba(11,15,18,0.72)_62%,rgba(11,15,18,0.52)_100%)]"></div>
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 bg-gradient-to-t from-dark-background via-transparent to-dark-background/80"></div>
-
-    <div id="print-lightbox-panel" class="lightbox-panel-enter relative z-10 w-full max-w-[1160px] mx-auto px-4 sm:px-gutter-xl py-6 sm:py-gutter-xl flex flex-col gap-gutter-lg my-auto">
-      <!-- Top utility row -->
-      <div class="flex items-center justify-between gap-2">
-        <span id="print-lightbox-counter" class="px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 font-mono text-label-sm text-dark-on-surface">1 / 10</span>
-        <button id="print-close-btn" type="button" class="h-10 w-10 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 backdrop-blur-md text-dark-on-surface hover:border-white/35 hover:bg-white/20 transition-colors" aria-label="Fechar prévia">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
-        </button>
-      </div>
-
-      <!-- TMDB Hero Split: Poster on left, Metadata + Circular Actions + Overview on right -->
-      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-lg md:gap-gutter-xl">
-        <!-- Poster / Print Card (Left) -->
-        <div id="print-stage" class="md:col-span-4 flex items-center justify-center md:justify-start overflow-auto">
-          <img id="print-lightbox-img" src alt class="max-h-[44vh] md:max-h-[68vh] w-auto max-w-full object-contain rounded-md border border-white/20 shadow-[0_24px_70px_rgba(0,0,0,0.85)] transition-transform duration-200 cursor-zoom-in select-none">
-        </div>
-
-        <!-- Details Column (Right) -->
-        <div class="md:col-span-8 flex flex-col gap-gutter-md">
-          <!-- Title & Facts row -->
-          <div class="flex flex-col gap-2">
-            <h3 class="font-headline text-display-md-mobile sm:text-display-md text-dark-on-surface leading-tight">
-              <span id="print-lightbox-title" data-design-text-token="display-md">Canvas Studio</span>
-              <span class="font-normal text-dark-on-surface-variant text-headline-md sm:text-headline-lg"> (Alive)</span>
-            </h3>
-            <div class="flex flex-wrap items-center gap-2 text-label-sm font-mono text-dark-on-surface-variant">
-              <span class="px-2 py-0.5 rounded-sm border border-white/30 text-dark-on-surface">ANDROID</span>
-              <span>•</span>
-              <span data-pt="Estúdio ao vivo" data-en="Live Studio">Estúdio ao vivo</span>
-              <span>•</span>
-              <span data-pt="Até 4K" data-en="Up to 4K">Até 4K</span>
-            </div>
-          </div>
-
-          <!-- TMDB-style circular glass action bar -->
-          <div class="flex flex-wrap items-center gap-3 py-1">
-            <button id="print-prev-btn" type="button" class="h-11 w-11 inline-flex items-center justify-center rounded-full border border-white/20 bg-dark-surface-container/80 backdrop-blur-md text-dark-on-surface hover:border-white/40 hover:bg-white/20 transition-colors" aria-label="Print anterior" title="Anterior">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
-            </button>
-            <button id="print-next-btn" type="button" class="h-11 w-11 inline-flex items-center justify-center rounded-full border border-white/20 bg-dark-surface-container/80 backdrop-blur-md text-dark-on-surface hover:border-white/40 hover:bg-white/20 transition-colors" aria-label="Próximo print" title="Próximo">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
-            </button>
-            <button id="print-zoom-btn" type="button" class="h-11 inline-flex items-center justify-center gap-1.5 px-4 rounded-full border border-white/20 bg-dark-surface-container/80 backdrop-blur-md text-dark-on-surface font-mono text-label-sm hover:border-white/40 hover:bg-white/20 transition-colors" aria-label="Alternar zoom">
-              <span id="print-zoom-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">zoom_in</span>
-              <span id="print-zoom-label">1x</span>
-            </button>
-          </div>
-
-          <!-- Overview / Sinopse -->
-          <div class="flex flex-col gap-1.5 pt-1">
-            <h4 class="font-headline text-title-md text-dark-on-surface" data-pt="Visão geral" data-en="Overview">Visão geral</h4>
-            <p id="print-lightbox-caption" class="font-body text-body-md sm:text-body-lg text-dark-on-surface/90 max-w-prose leading-relaxed"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       const body = document.body;
@@ -975,101 +925,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ripple.addEventListener('animationend', cleanup, { once: true });
         setTimeout(cleanup, 600);
       }, { passive: true });
-
-      // Print Lightbox Inspector
-      const printsData = [
-        { src: '02.png', titlePt: 'Canvas Studio', titleEn: 'Canvas Studio', capPt: 'Monte telas 16:9 com camadas organizáveis, fontes e presets.', capEn: 'Build 16:9 scenes with organized layers, fonts, and presets.' },
-        { src: '866821-galaxy-s26.png', titlePt: 'Temas da comunidade', titleEn: 'Community themes', capPt: 'Explore temas criados para a comunidade Alive.', capEn: 'Explore themes made for the Alive community.' },
-        { src: '866858-galaxy-s26.png', titlePt: 'Live Avatar', titleEn: 'Live Avatar', capPt: 'Configure a reação do avatar à sua voz em tempo real.', capEn: 'Configure how your avatar reacts to your voice in real time.' },
-        { src: '866866-galaxy-s26.png', titlePt: 'Filtros por categoria', titleEn: 'Category filters', capPt: 'Encontre o visual ideal para cada transmissão.', capEn: 'Find the ideal look for every stream.' },
-        { src: '866867-galaxy-s26.png', titlePt: 'Importe e publique cenas', titleEn: 'Import and publish scenes', capPt: 'Aplique temas ou importe arquivos ZIP personalizados.', capEn: 'Apply themes or import custom ZIP packages.' },
-        { src: '01.png', titlePt: 'Transmissões ao vivo', titleEn: 'Live streams', capPt: 'Gerencie sua transmissão direto do celular.', capEn: 'Manage your stream straight from your phone.' },
-        { src: '03.png', titlePt: 'Qualidade de vídeo', titleEn: 'Video quality', capPt: 'Ajuste resolução, bitrate e taxa de quadros.', capEn: 'Adjust resolution, bitrate, and frame rate.' },
-        { src: '04.png', titlePt: 'Chroma key integrado', titleEn: 'Built-in chroma key', capPt: 'Recorte de fundo em tempo real para suas cenas.', capEn: 'Real-time background removal for your scenes.' },
-        { src: '05.png', titlePt: 'Bot e comandos', titleEn: 'Bot and commands', capPt: 'Automatize respostas e interações no chat.', capEn: 'Automate chat responses and interactions.' },
-        { src: '08.png', titlePt: 'Temas e cenas', titleEn: 'Themes and scenes', capPt: 'Alterne layouts e overlays com um toque.', capEn: 'Switch layouts and overlays with a single tap.' }
-      ];
-      const printLightbox = document.getElementById('print-lightbox');
-      const printBackdrop = document.getElementById('print-lightbox-backdrop');
-      const printImg = document.getElementById('print-lightbox-img');
-      const printTitle = document.getElementById('print-lightbox-title');
-      const printCaption = document.getElementById('print-lightbox-caption');
-      const printCounter = document.getElementById('print-lightbox-counter');
-      const printZoomBtn = document.getElementById('print-zoom-btn');
-      const printZoomIcon = document.getElementById('print-zoom-icon');
-      const printZoomLabel = document.getElementById('print-zoom-label');
-      const printCloseBtn = document.getElementById('print-close-btn');
-      const printPrevBtn = document.getElementById('print-prev-btn');
-      const printNextBtn = document.getElementById('print-next-btn');
-      const printStage = document.getElementById('print-stage');
-      let activePrintIdx = 0;
-      let isPrintZoomed = false;
-      let lastPrintTrigger = null;
-
-      function setPrintZoom(zoomed) {
-        isPrintZoomed = zoomed;
-        printImg.style.transform = zoomed ? 'scale(1.65)' : 'scale(1)';
-        printImg.classList.toggle('cursor-zoom-out', zoomed);
-        printImg.classList.toggle('cursor-zoom-in', !zoomed);
-        printZoomIcon.textContent = zoomed ? 'zoom_out' : 'zoom_in';
-        printZoomLabel.textContent = zoomed ? '1.6x' : '1x';
-      }
-
-      function showPrint(idx) {
-        const wasHidden = printLightbox.hidden;
-        if (wasHidden) lastPrintTrigger = document.activeElement;
-        activePrintIdx = (idx + printsData.length) % printsData.length;
-        const item = printsData[activePrintIdx];
-        const isPt = (document.documentElement.lang || 'pt-BR').startsWith('pt');
-        printImg.src = item.src;
-        if (printBackdrop) printBackdrop.src = item.src;
-        printImg.alt = isPt ? item.titlePt : item.titleEn;
-        printTitle.textContent = isPt ? item.titlePt : item.titleEn;
-        printCaption.textContent = isPt ? item.capPt : item.capEn;
-        printCounter.textContent = `${activePrintIdx + 1} / ${printsData.length}`;
-        setPrintZoom(false);
-        printLightbox.hidden = false;
-        document.body.style.overflow = 'hidden';
-        if (wasHidden) printCloseBtn.focus();
-      }
-
-      function closePrint() {
-        printLightbox.hidden = true;
-        document.body.style.overflow = '';
-        setPrintZoom(false);
-        if (lastPrintTrigger && typeof lastPrintTrigger.focus === 'function') {
-          lastPrintTrigger.focus();
-          lastPrintTrigger = null;
-        }
-      }
-
-      document.querySelectorAll('.print-trigger').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          showPrint(Number(btn.getAttribute('data-print-index')) || 0);
-        });
-      });
-
-      printImg.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setPrintZoom(!isPrintZoomed);
-      });
-      printZoomBtn.addEventListener('click', () => setPrintZoom(!isPrintZoomed));
-      printCloseBtn.addEventListener('click', closePrint);
-      printPrevBtn.addEventListener('click', () => showPrint(activePrintIdx - 1));
-      printNextBtn.addEventListener('click', () => showPrint(activePrintIdx + 1));
-      printLightbox.addEventListener('click', (e) => {
-        if (e.target === printLightbox) closePrint();
-      });
-      printStage.addEventListener('click', (e) => {
-        if (e.target === printStage) closePrint();
-      });
-      window.addEventListener('keydown', (e) => {
-        if (printLightbox.hidden) return;
-        if (e.key === 'Escape') closePrint();
-        else if (e.key === 'ArrowLeft') showPrint(activePrintIdx - 1);
-        else if (e.key === 'ArrowRight') showPrint(activePrintIdx + 1);
-      });
 
       let isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (isPaused) {
